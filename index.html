@@ -35,7 +35,7 @@
         margin: 0;
         padding: 20px;
         font-size: 18px;
-        overflow-x: hidden; /* Prevents confetti from causing horizontal scroll wobble */
+        overflow-x: hidden; 
     }
 
     .container {
@@ -201,6 +201,21 @@
         pointer-events: none;
         z-index: 10;
         border: 2px solid white;
+        display: flex;
+        gap: 5px;
+        align-items: center;
+    }
+
+    .muted-warning {
+        background: #fef3c7;
+        color: #b45309;
+        font-size: 1rem;
+        font-weight: bold;
+        padding: 10px;
+        border-radius: 10px;
+        margin-top: -5px;
+        text-align: center;
+        border: 2px dashed #f59e0b;
     }
 
     @keyframes blink { 
@@ -266,7 +281,6 @@
         box-shadow: 0 4px 0px #cbd5e1;
     }
 
-    /* Active States for Tick and Cross */
     .btn-yes.selected {
         filter: grayscale(0%);
         opacity: 1;
@@ -335,23 +349,28 @@
     <h1>🎬 <span>Family Video Survey!</span> 🌟</h1>
     <div class="subtitle">
         🕵️‍♂️ <strong>Your Mission:</strong> Take your device to your family members.<br>
-        Ask them these fun questions! <strong>Record a video of them!</strong><br> 
+        Ask them these fun questions! <strong>Record their VOICE and VIDEO!</strong><br> 
         Click ✅ if they say YES, and ❌ if they say NO!
     </div>
 
-    <!-- MOM'S SURVEY (INTERACTIVE) -->
+    <!-- MOM'S SURVEY -->
     <div class="survey-section mom-section" data-person="Mom">
         <h2>👩 Mom (Action Time!) ✨</h2>
         
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
-                <button class="btn-record">📹 Record Mom</button>
+                <button class="btn-record">📹 🎤 Record Mom</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
+            
+            <!-- Live Camera Preview -->
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
-                <div class="recording-indicator">🔴 REC</div>
+                <div class="recording-indicator">🔴 REC 📹 🎤</div>
+                <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>Mom's voice IS recording!</strong></div>
             </div>
+            
+            <!-- Final Playback -->
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
             </div>
@@ -369,28 +388,21 @@
             <div class="question-text"><span class="emoji-icon">🥄</span> 3. "Mom, can you balance a spoon on your nose?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🙈</span> 4. "Mom, can you give me a high-five with your eyes closed?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🫶</span> 5. "Mom, can you make a heart shape with your hands?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
     </div>
 
-    <!-- DAD'S SURVEY (INTERACTIVE) -->
+    <!-- DAD'S SURVEY -->
     <div class="survey-section dad-section" data-person="Dad">
         <h2>👨 Dad (Action Time!) 🚀</h2>
         
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
-                <button class="btn-record">📹 Record Dad</button>
+                <button class="btn-record">📹 🎤 Record Dad</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
-                <div class="recording-indicator">🔴 REC</div>
+                <div class="recording-indicator">🔴 REC 📹 🎤</div>
+                <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>Dad's voice IS recording!</strong></div>
             </div>
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
@@ -409,28 +421,21 @@
             <div class="question-text"><span class="emoji-icon">🏃‍♂️</span> 3. "Dad, can you do five jumping jacks?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🤪</span> 4. "Dad, can you make a funny face at the camera?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🦶</span> 5. "Dad, can you high-five my foot?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
     </div>
 
-    <!-- BROTHER'S SURVEY (CREATIVE) -->
+    <!-- BROTHER'S SURVEY -->
     <div class="survey-section bro-section" data-person="Brother">
         <h2>👦 Brother (Imagination!) 🎨</h2>
 
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
-                <button class="btn-record">📹 Record Brother</button>
+                <button class="btn-record">📹 🎤 Record Brother</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
-                <div class="recording-indicator">🔴 REC</div>
+                <div class="recording-indicator">🔴 REC 📹 🎤</div>
+                <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>his voice IS recording!</strong></div>
             </div>
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
@@ -446,31 +451,24 @@
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">✍️</span> 3. "Brother, can you draw a cat using only your left hand?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🥔</span> 4. "Brother, can you make up a song about a flying potato?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🌕</span> 5. "Brother, can you pretend to walk on the moon?"</div>
+            <div class="question-text"><span class="emoji-icon">🥔</span> 3. "Brother, can you make up a song about a flying potato?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- AUNT'S SURVEY (SILLY) -->
+    <!-- AUNT'S SURVEY -->
     <div class="survey-section aunt-section" data-person="Aunt">
         <h2>👩‍🦰 Aunt (Super Silly!) 🎭</h2>
 
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
-                <button class="btn-record">📹 Record Aunt</button>
+                <button class="btn-record">📹 🎤 Record Aunt</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
-                <div class="recording-indicator">🔴 REC</div>
+                <div class="recording-indicator">🔴 REC 📹 🎤</div>
+                <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>her voice IS recording!</strong></div>
             </div>
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
@@ -486,31 +484,24 @@
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🫧</span> 3. "Aunt, can you blow a giant invisible bubble?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">😉</span> 4. "Aunt, can you wink with your left eye?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🔤</span> 5. "Aunt, can you sing the alphabet backwards?"</div>
+            <div class="question-text"><span class="emoji-icon">🔤</span> 3. "Aunt, can you sing the alphabet backwards?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- GRANDMA HULYA'S SURVEY (REALISTIC) -->
+    <!-- GRANDMA HULYA'S SURVEY -->
     <div class="survey-section g-hulya-section" data-person="Grandma Hulya">
         <h2>👵 Grandma Hulya (Cozy Skills) 🧶</h2>
 
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
-                <button class="btn-record">📹 Record Grandma Hulya</button>
+                <button class="btn-record">📹 🎤 Record Grandma Hulya</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
-                <div class="recording-indicator">🔴 REC</div>
+                <div class="recording-indicator">🔴 REC 📹 🎤</div>
+                <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>her voice IS recording!</strong></div>
             </div>
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
@@ -526,31 +517,24 @@
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🍪</span> 3. "Grandma Hulya, can you bake delicious cookies?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🌷</span> 4. "Grandma Hulya, can you name three types of beautiful flowers?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🎶</span> 5. "Grandma Hulya, can you teach me a song you know?"</div>
+            <div class="question-text"><span class="emoji-icon">🎶</span> 3. "Grandma Hulya, can you teach me a song you know?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- GRANDMA AYNUR'S SURVEY (REALISTIC) -->
+    <!-- GRANDMA AYNUR'S SURVEY -->
     <div class="survey-section g-aynur-section" data-person="Grandma Aynur">
         <h2>👵 Grandma Aynur (Cozy Skills) 🍲</h2>
         
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
-                <button class="btn-record">📹 Record Grandma Aynur</button>
+                <button class="btn-record">📹 🎤 Record Grandma Aynur</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
-                <div class="recording-indicator">🔴 REC</div>
+                <div class="recording-indicator">🔴 REC 📹 🎤</div>
+                <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>her voice IS recording!</strong></div>
             </div>
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
@@ -562,19 +546,11 @@
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🧵</span> 2. "Grandma Aynur, can you sew a button on a shirt?"</div>
+            <div class="question-text"><span class="emoji-icon">😂</span> 2. "Grandma Aynur, can you tell me a funny joke?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">😂</span> 3. "Grandma Aynur, can you tell me a funny joke?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">✈️</span> 4. "Grandma Aynur, can you fold a paper airplane?"</div>
-            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
-        </div>
-        <div class="question-row">
-            <div class="question-text"><span class="emoji-icon">🌍</span> 5. "Grandma Aynur, can you count to ten in another language?"</div>
+            <div class="question-text"><span class="emoji-icon">🌍</span> 3. "Grandma Aynur, can you count to ten in another language?"</div>
             <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
@@ -641,8 +617,8 @@
         });
     });
 
-    // --- MULTIPLE VIDEO RECORDERS LOGIC ---
-    let activeMediaRecorder = null; // Only allow 1 recording at a time globally
+    // --- MULTIPLE VIDEO+AUDIO RECORDERS LOGIC ---
+    let activeMediaRecorder = null; 
     let activeStream = null;
 
     const surveySections = document.querySelectorAll('.survey-section');
@@ -662,18 +638,17 @@
         let mediaChunks = [];
 
         btnRecord.addEventListener('click', async () => {
-            // Prevent multiple streams from running at once
             if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
                 alert("Please stop the current recording before starting a new one! 📹");
                 return;
             }
 
             try {
-                // Request BOTH Video and Audio
+                // EXPLICITLY REQUEST BOTH VIDEO AND AUDIO 🎤📹
                 const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
                 activeStream = stream;
                 
-                // Show Live Camera Preview
+                // Show Live Camera Preview (MUST be muted to stop screeching echo)
                 videoPreview.srcObject = stream;
                 previewContainer.style.display = 'block';
                 playbackContainer.style.display = 'none';
@@ -688,32 +663,31 @@
                 });
 
                 activeMediaRecorder.addEventListener("stop", () => {
-                    // Prevent memory leak by revoking old URL if they re-record
                     if (videoPlayback.src) {
                         URL.revokeObjectURL(videoPlayback.src);
                     }
 
-                    // Let browser assign safe mimeType to avoid Safari iOS corruption
+                    // Save the final file containing both Video + Audio
                     const mimeType = activeMediaRecorder.mimeType || ''; 
                     const mediaBlob = new Blob(mediaChunks, { type: mimeType });
                     const mediaUrl = URL.createObjectURL(mediaBlob);
                     
-                    // Bind recording to the playback video element
+                    // Bind recording to playback video (which is NOT muted)
                     videoPlayback.src = mediaUrl;
                     previewContainer.style.display = 'none'; 
                     playbackContainer.style.display = 'block';
                     
-                    // Stop the camera & microphone entirely
+                    // Kill the camera & microphone feed entirely
                     activeStream.getTracks().forEach(track => track.stop());
-                    videoPreview.srcObject = null; // Clear the live feed
+                    videoPreview.srcObject = null; 
                     
                     // Reset UI
                     btnRecord.disabled = false;
                     btnStop.disabled = true;
                     btnRecord.classList.remove('pulse');
-                    btnRecord.innerHTML = `📹 Re-record ${personName}`;
+                    btnRecord.innerHTML = `📹 🎤 Re-record ${personName}`;
                     
-                    activeMediaRecorder = null; // Clear global state
+                    activeMediaRecorder = null; 
                 });
 
                 activeMediaRecorder.start();
@@ -722,11 +696,11 @@
                 btnRecord.disabled = true;
                 btnStop.disabled = false;
                 btnRecord.classList.add('pulse');
-                btnRecord.innerHTML = "📹 Recording...";
+                btnRecord.innerHTML = "📹 🎤 Recording Both...";
 
             } catch (err) {
-                alert("Oops! I can't find your camera or microphone. 📹 Make sure to click 'Allow' if your device asks for permission!");
-                console.error("Camera error:", err);
+                alert("Oops! I can't find your camera or microphone. Make sure you click 'Allow' for BOTH when asked! 🎤📹");
+                console.error("Camera/Mic error:", err);
             }
         });
 
@@ -751,24 +725,21 @@
             osc.connect(audioCtx.destination);
             osc.type = 'triangle';
             
-            // Happy little chime
-            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
-            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
-            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
-            osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3); // C6
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); 
+            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); 
+            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2);
+            osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3);
             
             osc.start(audioCtx.currentTime);
             osc.stop(audioCtx.currentTime + 0.5);
             
-            // Add a fun confetti effect
             createConfetti();
         } catch(e) {
             console.warn("Celebration sound blocked by browser");
-            createConfetti(); // Still trigger confetti even if audio is blocked
+            createConfetti(); 
         }
     });
 
-    // Simple Confetti function
     function createConfetti() {
         const colors = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899'];
         for(let i=0; i<60; i++) {
