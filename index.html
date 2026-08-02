@@ -134,6 +134,11 @@
         justify-content: center;
     }
 
+    /* FIX 2: Added touch-action to prevent double-tap zoom on mobile */
+    button {
+        touch-action: manipulation;
+    }
+
     button.btn-record, button.btn-stop {
         font-family: inherit;
         font-size: 1.2rem;
@@ -363,14 +368,12 @@
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
             
-            <!-- Live Camera Preview -->
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
                 <div class="recording-indicator">🔴 REC 📹 🎤</div>
                 <div class="muted-warning">🤫 The preview is silent to stop echoes, but <strong>Mom's voice IS recording!</strong></div>
             </div>
             
-            <!-- Final Playback -->
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
             </div>
@@ -643,12 +646,18 @@
                 return;
             }
 
+            // FIX 1: Stop ghost audio! If the child was watching a playback and clicked record again.
+            if (videoPlayback && !videoPlayback.paused) {
+                videoPlayback.pause();
+                videoPlayback.currentTime = 0;
+            }
+
             try {
-                // EXPLICITLY REQUEST BOTH VIDEO AND AUDIO 🎤📹
+                // Request BOTH VIDEO AND AUDIO
                 const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
                 activeStream = stream;
                 
-                // Show Live Camera Preview (MUST be muted to stop screeching echo)
+                // Show Live Camera Preview (Muted to stop echo)
                 videoPreview.srcObject = stream;
                 previewContainer.style.display = 'block';
                 playbackContainer.style.display = 'none';
@@ -663,17 +672,20 @@
                 });
 
                 activeMediaRecorder.addEventListener("stop", () => {
+                    // Prevent memory leak by revoking old URL if they re-record
                     if (videoPlayback.src) {
                         URL.revokeObjectURL(videoPlayback.src);
                     }
 
-                    // Save the final file containing both Video + Audio
                     const mimeType = activeMediaRecorder.mimeType || ''; 
                     const mediaBlob = new Blob(mediaChunks, { type: mimeType });
                     const mediaUrl = URL.createObjectURL(mediaBlob);
                     
-                    // Bind recording to playback video (which is NOT muted)
                     videoPlayback.src = mediaUrl;
+                    
+                    // FIX 3: Force iOS Safari to load the video metadata immediately
+                    videoPlayback.load();
+                    
                     previewContainer.style.display = 'none'; 
                     playbackContainer.style.display = 'block';
                     
