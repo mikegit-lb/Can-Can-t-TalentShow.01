@@ -6,22 +6,22 @@
 <title>Interactive Homework: Family Video Survey!</title>
 <style>
     :root {
-        --primary: #8b5cf6; /* Fun purple */
-        --secondary: #0ea5e9; /* Bright blue */
-        --success: #22c55e; /* Green for CAN */
-        --danger: #ef4444; /* Red for CAN'T */
+        --primary: #8b5cf6;
+        --secondary: #0ea5e9;
+        --success: #22c55e;
+        --danger: #ef4444;
         --dark: #334155;
         --bg-color: #ffffff;
         --card-bg: #ffffff;
-        --accent: #f59e0b; /* Orange */
+        --accent: #f59e0b;
         
         /* Family Colors - Brighter for kids */
-        --mom-color: #ff7eb3; /* Bright Pink */
-        --dad-color: #4facfe; /* Bright Blue */
-        --bro-color: #4ade80; /* Bright Green */
-        --aunt-color: #a78bfa; /* Soft Purple */
-        --g-hulya-color: #f472b6; /* Soft Rose */
-        --g-aynur-color: #fb923c; /* Peachy Orange */
+        --mom-color: #ff7eb3;
+        --dad-color: #4facfe;
+        --bro-color: #4ade80;
+        --aunt-color: #a78bfa;
+        --g-hulya-color: #f472b6;
+        --g-aynur-color: #fb923c;
     }
 
     body {
@@ -35,6 +35,7 @@
         margin: 0;
         padding: 20px;
         font-size: 18px;
+        overflow-x: hidden; /* Prevents confetti from causing horizontal scroll wobble */
     }
 
     .container {
@@ -58,6 +59,7 @@
         align-items: center;
         justify-content: center;
         gap: 15px;
+        flex-wrap: wrap;
     }
 
     .subtitle {
@@ -159,20 +161,10 @@
         box-shadow: 0 6px 0px rgba(0,0,0,0.2);
     }
 
-    .btn-record {
-        background-color: #ef4444;
-        color: white;
-    }
+    .btn-record { background-color: #ef4444; color: white; }
+    .btn-stop { background-color: #334155; color: white; }
 
-    .btn-stop {
-        background-color: #334155;
-        color: white;
-    }
-
-    .pulse {
-        animation: pulse-animation 1.5s infinite;
-    }
-
+    .pulse { animation: pulse-animation 1.5s infinite; }
     @keyframes pulse-animation {
         0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
         70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
@@ -326,12 +318,14 @@
     }
 
     @media (max-width: 768px) {
-        .question-row { flex-direction: column; text-align: center; }
+        .container { padding: 20px 15px; border-width: 4px; }
+        .question-row { flex-direction: column; text-align: center; padding: 15px; }
         .question-text { flex-direction: column; justify-content: center; }
         .answer-buttons { width: 100%; justify-content: center; margin-top: 10px; }
         .mini-recorder-controls { flex-direction: column; width: 100%; }
         .mini-recorder-controls button { width: 100%; justify-content: center; }
-        h1 { font-size: 2.5rem; flex-direction: column; }
+        h1 { font-size: 2.2rem; }
+        .survey-section h2 { font-size: 1.8rem; margin-top: -35px; }
     }
 </style>
 </head>
@@ -354,12 +348,10 @@
                 <button class="btn-record">📹 Record Mom</button>
                 <button class="btn-stop" disabled>⏹️ Stop</button>
             </div>
-            <!-- Live Camera Preview -->
             <div class="video-preview-container" style="display: none;">
                 <video class="video-preview" autoplay muted playsinline></video>
                 <div class="recording-indicator">🔴 REC</div>
             </div>
-            <!-- Final Playback -->
             <div class="video-playback-container" style="display: none;">
                 <video class="video-playback" controls playsinline></video>
             </div>
@@ -696,8 +688,13 @@
                 });
 
                 activeMediaRecorder.addEventListener("stop", () => {
-                    // Make sure we use a browser-friendly video format
-                    const mimeType = activeMediaRecorder.mimeType || 'video/mp4'; 
+                    // Prevent memory leak by revoking old URL if they re-record
+                    if (videoPlayback.src) {
+                        URL.revokeObjectURL(videoPlayback.src);
+                    }
+
+                    // Let browser assign safe mimeType to avoid Safari iOS corruption
+                    const mimeType = activeMediaRecorder.mimeType || ''; 
                     const mediaBlob = new Blob(mediaChunks, { type: mimeType });
                     const mediaUrl = URL.createObjectURL(mediaBlob);
                     
@@ -740,7 +737,7 @@
         });
     });
 
-    // --- FINISH BUTTON LOGIC ---
+    // --- FINISH BUTTON LOGIC WITH CONFETTI ---
     const btnFinish = document.getElementById('btn-finish');
     const finishMessage = document.getElementById('finish-message');
 
@@ -763,33 +760,36 @@
             osc.start(audioCtx.currentTime);
             osc.stop(audioCtx.currentTime + 0.5);
             
-            // Add a fun confetti effect (simple CSS animation via JS injection)
+            // Add a fun confetti effect
             createConfetti();
         } catch(e) {
             console.warn("Celebration sound blocked by browser");
+            createConfetti(); // Still trigger confetti even if audio is blocked
         }
     });
 
-    // Simple Confetti function for the finish button
+    // Simple Confetti function
     function createConfetti() {
         const colors = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899'];
-        for(let i=0; i<50; i++) {
+        for(let i=0; i<60; i++) {
             const confetti = document.createElement('div');
             confetti.style.position = 'fixed';
-            confetti.style.width = '10px';
-            confetti.style.height = '10px';
+            confetti.style.width = Math.random() * 10 + 5 + 'px';
+            confetti.style.height = Math.random() * 10 + 5 + 'px';
             confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
             confetti.style.left = Math.random() * 100 + 'vw';
-            confetti.style.top = '-10px';
+            confetti.style.top = '-20px';
             confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
             confetti.style.zIndex = '9999';
             confetti.style.pointerEvents = 'none';
             document.body.appendChild(confetti);
 
             const duration = Math.random() * 3 + 2;
+            const dropDistance = window.innerHeight + 100;
+
             confetti.animate([
                 { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
-                { transform: `translate3d(${Math.random()*200 - 100}px, 100vh, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
+                { transform: `translate3d(${Math.random()*200 - 100}px, ${dropDistance}px, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
             ], {
                 duration: duration * 1000,
                 easing: 'cubic-bezier(.37,0,.63,1)',
