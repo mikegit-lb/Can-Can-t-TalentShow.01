@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Homework: Family Silly Skills Video Survey!</title>
+<style>
+    :root {
+        --primary: #8b5cf6; /* Fun purple */
+        --secondary: #0ea5e9; /* Bright blue */
+        --success: #22c55e; /* Green for CAN */
+        --danger: #ef4444; /* Red for CAN'T */
+        --dark: #334155;
+        --bg-color: #f8fafc;
+        --card-bg: #ffffff;
+        --accent: #f59e0b; /* Orange */
+        
+        /* Family Colors */
+        --mom-color: #ec4899; /* Pink */
+        --dad-color: #3b82f6; /* Blue */
+        --bro-color: #10b981; /* Emerald */
+        --aunt-color: #8b5cf6; /* Purple */
+        --g-hulya-color: #d946ef; /* Fuchsia */
+        --g-aynur-color: #f43f5e; /* Rose */
+    }
+
+    body {
+        font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Roboto, Helvetica, sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background-color: #cbd5e1;
+        margin: 0;
+        padding: 20px;
+        font-size: 18px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: var(--card-bg);
+        padding: 30px;
+        border-radius: 24px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        border: 6px solid #ddd6fe;
+    }
+
+    h1 {
+        text-align: center;
+        color: var(--primary);
+        font-size: 3rem;
+        margin-top: 0;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 0px #ddd6fe;
+    }
+
+    .subtitle {
+        text-align: center;
+        font-size: 1.3rem;
+        font-weight: bold;
+        color: var(--dark);
+        background: #fef08a;
+        padding: 15px;
+        border-radius: 12px;
+        border: 3px dashed #ca8a04;
+        margin-bottom: 30px;
+    }
+
+    /* Survey Grid Styles */
+    .survey-section {
+        margin-bottom: 40px;
+        padding: 20px;
+        border-radius: 20px;
+        border: 4px solid;
+        background: white;
+        position: relative;
+    }
+
+    .mom-section { border-color: var(--mom-color); box-shadow: 0 8px 0 var(--mom-color); }
+    .dad-section { border-color: var(--dad-color); box-shadow: 0 8px 0 var(--dad-color); }
+    .bro-section { border-color: var(--bro-color); box-shadow: 0 8px 0 var(--bro-color); }
+    .aunt-section { border-color: var(--aunt-color); box-shadow: 0 8px 0 var(--aunt-color); }
+    .g-hulya-section { border-color: var(--g-hulya-color); box-shadow: 0 8px 0 var(--g-hulya-color); }
+    .g-aynur-section { border-color: var(--g-aynur-color); box-shadow: 0 8px 0 var(--g-aynur-color); }
+
+    .survey-section h2 {
+        margin-top: 0;
+        font-size: 2.5rem;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .mom-section h2 { color: var(--mom-color); }
+    .dad-section h2 { color: var(--dad-color); }
+    .bro-section h2 { color: var(--bro-color); }
+    .aunt-section h2 { color: var(--aunt-color); }
+    .g-hulya-section h2 { color: var(--g-hulya-color); }
+    .g-aynur-section h2 { color: var(--g-aynur-color); }
+
+    /* Personal Mini Recorder Styles (Updated for Video) */
+    .mini-recorder {
+        background-color: var(--bg-color);
+        border-radius: 16px;
+        padding: 15px;
+        margin-bottom: 25px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        border: 3px dashed #cbd5e1;
+    }
+
+    .mini-recorder-controls {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    button.btn-record, button.btn-stop {
+        font-family: inherit;
+        font-size: 1.1rem;
+        font-weight: bold;
+        padding: 10px 20px;
+        border-radius: 12px;
+        cursor: pointer;
+        border: none;
+        box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+        transition: transform 0.1s, box-shadow 0.1s;
+    }
+
+    button.btn-record:active, button.btn-stop:active {
+        transform: translateY(4px);
+        box-shadow: 0 0px 0px rgba(0,0,0,0.2);
+    }
+
+    button.btn-record:disabled, button.btn-stop:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+    }
+
+    .btn-record {
+        background-color: #ef4444;
+        color: white;
+        border: 3px solid #b91c1c !important;
+    }
+
+    .btn-stop {
+        background-color: #334155;
+        color: white;
+        border: 3px solid #0f172a !important;
+    }
+
+    .pulse {
+        animation: pulse-animation 1.5s infinite;
+    }
+
+    @keyframes pulse-animation {
+        0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+        70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+
+    /* Video Specific Styles */
+    .video-preview-container, .video-playback-container {
+        width: 100%;
+        max-width: 400px; /* Keep it from getting too huge on desktop */
+        position: relative;
+        margin-top: 15px;
+    }
+
+    video {
+        width: 100%;
+        border-radius: 16px;
+        border: 4px solid var(--accent);
+        background-color: #000;
+    }
+
+    .recording-indicator {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(239, 68, 68, 0.9);
+        color: white;
+        font-weight: bold;
+        padding: 6px 12px;
+        border-radius: 8px;
+        font-size: 1rem;
+        animation: blink 1.5s infinite;
+        pointer-events: none;
+        z-index: 10;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    @keyframes blink { 
+        0% { opacity: 1; }
+        50% { opacity: 0.3; }
+        100% { opacity: 1; }
+    }
+
+    /* Questions Grid */
+    .question-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--bg-color);
+        padding: 15px 20px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        border: 2px dashed #94a3b8;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .question-text {
+        font-size: 1.4rem;
+        font-weight: bold;
+    }
+
+    .answer-buttons {
+        display: flex;
+        gap: 15px;
+    }
+
+    .btn-yes, .btn-no {
+        font-size: 1.8rem;
+        padding: 8px 16px;
+        background: white;
+        border: 3px solid #cbd5e1;
+        border-radius: 12px;
+        filter: grayscale(100%);
+        opacity: 0.6;
+        transition: all 0.2s ease;
+        cursor: pointer;
+    }
+
+    /* Active States for Tick and Cross */
+    .btn-yes.selected {
+        filter: grayscale(0%);
+        opacity: 1;
+        background: #dcfce7;
+        border-color: var(--success);
+        box-shadow: 0 4px 0 var(--success);
+        transform: scale(1.1);
+    }
+
+    .btn-no.selected {
+        filter: grayscale(0%);
+        opacity: 1;
+        background: #fee2e2;
+        border-color: var(--danger);
+        box-shadow: 0 4px 0 var(--danger);
+        transform: scale(1.1);
+    }
+
+    .finish-section {
+        text-align: center;
+        margin-top: 30px;
+    }
+
+    #btn-finish {
+        background-color: var(--success);
+        color: white;
+        font-size: 1.8rem;
+        padding: 15px 40px;
+        border: 4px solid #166534;
+        border-radius: 20px;
+        cursor: pointer;
+        animation: bounce 2s infinite;
+        font-family: inherit;
+    }
+    
+    #finish-message {
+        display: none;
+        margin-top: 20px;
+        font-size: 2rem;
+        color: var(--success);
+        font-weight: bold;
+    }
+
+    @media (max-width: 600px) {
+        .question-row { flex-direction: column; text-align: center; }
+        .answer-buttons { width: 100%; justify-content: center; }
+        .mini-recorder-controls { flex-direction: column; width: 100%; }
+        .mini-recorder-controls button { width: 100%; }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📹 Family Silly Skills Video Survey!</h1>
+    <div class="subtitle">
+        <strong>Mission:</strong> Take your device to your Mom, Dad, Brother, Aunt, Grandma Hulya, and Grandma Aynur.<br>
+        Ask them the questions! <strong>Record a funny video of them!</strong> Click ✅ if they say YES, and ❌ if they say NO!
+    </div>
+
+    <!-- MOM'S SURVEY -->
+    <div class="survey-section mom-section" data-person="Mom">
+        <h2>👩 Ask Mom:</h2>
+        
+        <div class="mini-recorder">
+            <div class="mini-recorder-controls">
+                <button class="btn-record">📹 Record Mom</button>
+                <button class="btn-stop" disabled>⏹️ Stop</button>
+            </div>
+            <!-- Live Camera Preview -->
+            <div class="video-preview-container" style="display: none;">
+                <video class="video-preview" autoplay muted playsinline></video>
+                <div class="recording-indicator">🔴 REC</div>
+            </div>
+            <!-- Final Playback -->
+            <div class="video-playback-container" style="display: none;">
+                <video class="video-playback" controls playsinline></video>
+            </div>
+        </div>
+
+        <div class="question-row">
+            <div class="question-text">1. "Mom, can you wiggle your ears?" 👂</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">2. "Mom, can you roar like a lion?" 🦁</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">3. "Mom, can you jump high?" 🦘</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">4. "Mom, can you dance like a robot?" 🤖</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">5. "Mom, can you hop like a frog?" 🐸</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DAD'S SURVEY -->
+    <div class="survey-section dad-section" data-person="Dad">
+        <h2>👨 Ask Dad:</h2>
+        
+        <div class="mini-recorder">
+            <div class="mini-recorder-controls">
+                <button class="btn-record">📹 Record Dad</button>
+                <button class="btn-stop" disabled>⏹️ Stop</button>
+            </div>
+            <div class="video-preview-container" style="display: none;">
+                <video class="video-preview" autoplay muted playsinline></video>
+                <div class="recording-indicator">🔴 REC</div>
+            </div>
+            <div class="video-playback-container" style="display: none;">
+                <video class="video-playback" controls playsinline></video>
+            </div>
+        </div>
+
+        <div class="question-row">
+            <div class="question-text">1. "Dad, can you stand on one foot?" 🦩</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">2. "Dad, can you speak alien?" 👽</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">3. "Dad, can you walk like a penguin?" 🐧</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">4. "Dad, can you fly like an airplane?" ✈️</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">5. "Dad, can you sing like a monkey?" 🐒</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- BROTHER'S SURVEY -->
+    <div class="survey-section bro-section" data-person="Brother">
+        <h2>👦 Ask Brother:</h2>
+
+        <div class="mini-recorder">
+            <div class="mini-recorder-controls">
+                <button class="btn-record">📹 Record Brother</button>
+                <button class="btn-stop" disabled>⏹️ Stop</button>
+            </div>
+            <div class="video-preview-container" style="display: none;">
+                <video class="video-preview" autoplay muted playsinline></video>
+                <div class="recording-indicator">🔴 REC</div>
+            </div>
+            <div class="video-playback-container" style="display: none;">
+                <video class="video-playback" controls playsinline></video>
+            </div>
+        </div>
+        
+        <div class="question-row">
+            <div class="question-text">1. "Brother, can you make a funny face?" 🤪</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">2. "Brother, can you draw a giant star?" ⭐</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">3. "Brother, can you touch your toes?" 🦶</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">4. "Brother, can you count to 10 fast?" 🔟</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">5. "Brother, can you roar like a dinosaur?" 🦖</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">6. "Brother, can you walk backwards?" 🚶‍♂️</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUNT'S SURVEY -->
+    <div class="survey-section aunt-section" data-person="Aunt">
+        <h2>👩‍🦰 Ask Aunt:</h2>
+
+        <div class="mini-recorder">
+            <div class="mini-recorder-controls">
+                <button class="btn-record">📹 Record Aunt</button>
+                <button class="btn-stop" disabled>⏹️ Stop</button>
+            </div>
+            <div class="video-preview-container" style="display: none;">
+                <video class="video-preview" autoplay muted playsinline></video>
+                <div class="recording-indicator">🔴 REC</div>
+            </div>
+            <div class="video-playback-container" style="display: none;">
+                <video class="video-playback" controls playsinline></video>
+            </div>
+        </div>
+        
+        <div class="question-row">
+            <div class="question-text">1. "Aunt, can you touch your nose with your tongue?" 👅</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">2. "Aunt, can you sing a song?" 🎵</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">3. "Aunt, can you walk like a crab?" 🦀</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">4. "Aunt, can you make a duck sound?" 🦆</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRANDMA HULYA'S SURVEY -->
+    <div class="survey-section g-hulya-section" data-person="Grandma Hulya">
+        <h2>👵 Ask Grandma Hulya:</h2>
+
+        <div class="mini-recorder">
+            <div class="mini-recorder-controls">
+                <button class="btn-record">📹 Record Grandma Hulya</button>
+                <button class="btn-stop" disabled>⏹️ Stop</button>
+            </div>
+            <div class="video-preview-container" style="display: none;">
+                <video class="video-preview" autoplay muted playsinline></video>
+                <div class="recording-indicator">🔴 REC</div>
+            </div>
+            <div class="video-playback-container" style="display: none;">
+                <video class="video-playback" controls playsinline></video>
+            </div>
+        </div>
+        
+        <div class="question-row">
+            <div class="question-text">1. "Grandma Hulya, can you make cookies?" 🍪</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">2. "Grandma Hulya, can you do a magic trick?" 🪄</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">3. "Grandma Hulya, can you dance fast?" 💃</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">4. "Grandma Hulya, can you balance a book on your head?" 📚</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GRANDMA AYNUR'S SURVEY -->
+    <div class="survey-section g-aynur-section" data-person="Grandma Aynur">
+        <h2>👵 Ask Grandma Aynur:</h2>
+        
+        <div class="mini-recorder">
+            <div class="mini-recorder-controls">
+                <button class="btn-record">📹 Record Grandma Aynur</button>
+                <button class="btn-stop" disabled>⏹️ Stop</button>
+            </div>
+            <div class="video-preview-container" style="display: none;">
+                <video class="video-preview" autoplay muted playsinline></video>
+                <div class="recording-indicator">🔴 REC</div>
+            </div>
+            <div class="video-playback-container" style="display: none;">
+                <video class="video-playback" controls playsinline></video>
+            </div>
+        </div>
+
+        <div class="question-row">
+            <div class="question-text">1. "Grandma Aynur, can you whistle a song?" 😗</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">2. "Grandma Aynur, can you draw a cat?" 🐱</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">3. "Grandma Aynur, can you tell a funny joke?" 😂</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+        <div class="question-row">
+            <div class="question-text">4. "Grandma Aynur, can you snap your fingers?" 🫰</div>
+            <div class="answer-buttons">
+                <button class="btn-yes">✅</button>
+                <button class="btn-no">❌</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINISH BUTTON -->
+    <div class="finish-section">
+        <button id="btn-finish">🌟 I am Finished! 🌟</button>
+        <div id="finish-message">
+            🎉 WOW! You are an amazing English reporter! 🎉<br>
+            <span style="font-size: 1.2rem; color: var(--dark); font-weight: normal;">(Show this page to your teacher next class!)</span>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // --- GLOBAL AUDIO SETUP FOR UI SOUNDS ---
+    let audioCtx;
+    function initAudio() {
+        if (!audioCtx) {
+            const AudioContext = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AudioContext();
+        }
+        if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+        }
+    }
+
+    function playPopSound() {
+        try {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.1);
+        } catch (e) {
+            console.warn("Pop sound blocked by browser");
+        }
+    }
+
+    // --- TICK AND CROSS LOGIC ---
+    const questionRows = document.querySelectorAll('.question-row');
+    questionRows.forEach(row => {
+        const btnYes = row.querySelector('.btn-yes');
+        const btnNo = row.querySelector('.btn-no');
+
+        btnYes.addEventListener('click', () => {
+            btnYes.classList.add('selected');
+            btnNo.classList.remove('selected');
+            playPopSound(); 
+        });
+
+        btnNo.addEventListener('click', () => {
+            btnNo.classList.add('selected');
+            btnYes.classList.remove('selected');
+            playPopSound();
+        });
+    });
+
+    // --- MULTIPLE VIDEO RECORDERS LOGIC ---
+    let activeMediaRecorder = null; // Only allow 1 recording at a time globally
+    let activeStream = null;
+
+    const surveySections = document.querySelectorAll('.survey-section');
+
+    surveySections.forEach(section => {
+        const btnRecord = section.querySelector('.btn-record');
+        const btnStop = section.querySelector('.btn-stop');
+        
+        const previewContainer = section.querySelector('.video-preview-container');
+        const videoPreview = section.querySelector('.video-preview');
+        
+        const playbackContainer = section.querySelector('.video-playback-container');
+        const videoPlayback = section.querySelector('.video-playback');
+        
+        const personName = section.dataset.person;
+
+        let mediaChunks = [];
+
+        btnRecord.addEventListener('click', async () => {
+            // Prevent multiple streams from running at once
+            if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                alert("Please stop the current recording before starting a new one! 📹");
+                return;
+            }
+
+            try {
+                // Request BOTH Video and Audio
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+                activeStream = stream;
+                
+                // Show Live Camera Preview
+                videoPreview.srcObject = stream;
+                previewContainer.style.display = 'block';
+                playbackContainer.style.display = 'none';
+
+                activeMediaRecorder = new MediaRecorder(stream);
+                mediaChunks = []; 
+
+                activeMediaRecorder.addEventListener("dataavailable", event => {
+                    if (event.data.size > 0) {
+                        mediaChunks.push(event.data);
+                    }
+                });
+
+                activeMediaRecorder.addEventListener("stop", () => {
+                    // Make sure we use a browser-friendly video format
+                    const mimeType = activeMediaRecorder.mimeType || 'video/mp4'; 
+                    const mediaBlob = new Blob(mediaChunks, { type: mimeType });
+                    const mediaUrl = URL.createObjectURL(mediaBlob);
+                    
+                    // Bind recording to the playback video element
+                    videoPlayback.src = mediaUrl;
+                    previewContainer.style.display = 'none'; 
+                    playbackContainer.style.display = 'block';
+                    
+                    // Stop the camera & microphone entirely
+                    activeStream.getTracks().forEach(track => track.stop());
+                    videoPreview.srcObject = null; // Clear the live feed
+                    
+                    // Reset UI
+                    btnRecord.disabled = false;
+                    btnStop.disabled = true;
+                    btnRecord.classList.remove('pulse');
+                    btnRecord.innerText = `📹 Re-record ${personName}`;
+                    
+                    activeMediaRecorder = null; // Clear global state
+                });
+
+                activeMediaRecorder.start();
+                
+                // Update UI
+                btnRecord.disabled = true;
+                btnStop.disabled = false;
+                btnRecord.classList.add('pulse');
+                btnRecord.innerText = "📹 Recording...";
+
+            } catch (err) {
+                alert("Oops! I can't find your camera or microphone. 📹 Make sure to click 'Allow' if your device asks for permission!");
+                console.error("Camera error:", err);
+            }
+        });
+
+        btnStop.addEventListener('click', () => {
+            if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') {
+                activeMediaRecorder.stop();
+            }
+        });
+    });
+
+    // --- FINISH BUTTON LOGIC ---
+    const btnFinish = document.getElementById('btn-finish');
+    const finishMessage = document.getElementById('finish-message');
+
+    btnFinish.addEventListener('click', () => {
+        btnFinish.style.display = 'none';
+        finishMessage.style.display = 'block';
+        
+        try {
+            initAudio();
+            const osc = audioCtx.createOscillator();
+            osc.connect(audioCtx.destination);
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.2);
+            osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.4);
+            osc.start(audioCtx.currentTime);
+            osc.stop(audioCtx.currentTime + 0.6);
+        } catch(e) {
+            console.warn("Celebration sound blocked by browser");
+        }
+    });
+</script>
+
+</body>
+</html>
