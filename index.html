@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interactive Homework: Family Silly Skills Video Survey!</title>
+<title>Interactive Homework: Family Video Survey!</title>
 <style>
     :root {
         --primary: #8b5cf6; /* Fun purple */
@@ -11,127 +11,144 @@
         --success: #22c55e; /* Green for CAN */
         --danger: #ef4444; /* Red for CAN'T */
         --dark: #334155;
-        --bg-color: #f8fafc;
+        --bg-color: #ffffff;
         --card-bg: #ffffff;
         --accent: #f59e0b; /* Orange */
         
-        /* Family Colors */
-        --mom-color: #ec4899; /* Pink */
-        --dad-color: #3b82f6; /* Blue */
-        --bro-color: #10b981; /* Emerald */
-        --aunt-color: #8b5cf6; /* Purple */
-        --g-hulya-color: #d946ef; /* Fuchsia */
-        --g-aynur-color: #f43f5e; /* Rose */
+        /* Family Colors - Brighter for kids */
+        --mom-color: #ff7eb3; /* Bright Pink */
+        --dad-color: #4facfe; /* Bright Blue */
+        --bro-color: #4ade80; /* Bright Green */
+        --aunt-color: #a78bfa; /* Soft Purple */
+        --g-hulya-color: #f472b6; /* Soft Rose */
+        --g-aynur-color: #fb923c; /* Peachy Orange */
     }
 
     body {
         font-family: 'Comic Sans MS', 'Chalkboard SE', 'Segoe UI', Roboto, Helvetica, sans-serif;
         line-height: 1.6;
         color: var(--dark);
-        background-color: #cbd5e1;
+        /* Fun polka dot background */
+        background-color: #e2e8f0;
+        background-image: radial-gradient(#cbd5e1 3px, transparent 3px);
+        background-size: 30px 30px;
         margin: 0;
         padding: 20px;
         font-size: 18px;
     }
 
     .container {
-        max-width: 900px;
+        max-width: 950px;
         margin: 0 auto;
         background: var(--card-bg);
-        padding: 30px;
-        border-radius: 24px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        border: 6px solid #ddd6fe;
+        padding: 30px 40px;
+        border-radius: 30px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        border: 8px solid #ddd6fe;
     }
 
     h1 {
         text-align: center;
         color: var(--primary);
-        font-size: 3rem;
+        font-size: 3.5rem;
         margin-top: 0;
         margin-bottom: 10px;
-        text-shadow: 2px 2px 0px #ddd6fe;
+        text-shadow: 3px 3px 0px #ddd6fe;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
     }
 
     .subtitle {
         text-align: center;
-        font-size: 1.3rem;
+        font-size: 1.4rem;
         font-weight: bold;
-        color: var(--dark);
+        color: #854d0e;
         background: #fef08a;
-        padding: 15px;
-        border-radius: 12px;
-        border: 3px dashed #ca8a04;
-        margin-bottom: 30px;
+        padding: 20px;
+        border-radius: 20px;
+        border: 4px dashed #eab308;
+        margin-bottom: 40px;
+        box-shadow: 0 5px 0px #fde047;
     }
 
     /* Survey Grid Styles */
     .survey-section {
-        margin-bottom: 40px;
-        padding: 20px;
-        border-radius: 20px;
-        border: 4px solid;
-        background: white;
+        margin-bottom: 50px;
+        padding: 25px;
+        border-radius: 25px;
+        border: 5px solid;
+        background: #fafaf9;
         position: relative;
+        box-shadow: 0 10px 0px rgba(0,0,0,0.05);
     }
 
-    .mom-section { border-color: var(--mom-color); box-shadow: 0 8px 0 var(--mom-color); }
-    .dad-section { border-color: var(--dad-color); box-shadow: 0 8px 0 var(--dad-color); }
-    .bro-section { border-color: var(--bro-color); box-shadow: 0 8px 0 var(--bro-color); }
-    .aunt-section { border-color: var(--aunt-color); box-shadow: 0 8px 0 var(--aunt-color); }
-    .g-hulya-section { border-color: var(--g-hulya-color); box-shadow: 0 8px 0 var(--g-hulya-color); }
-    .g-aynur-section { border-color: var(--g-aynur-color); box-shadow: 0 8px 0 var(--g-aynur-color); }
+    .mom-section { border-color: var(--mom-color); }
+    .dad-section { border-color: var(--dad-color); }
+    .bro-section { border-color: var(--bro-color); }
+    .aunt-section { border-color: var(--aunt-color); }
+    .g-hulya-section { border-color: var(--g-hulya-color); }
+    .g-aynur-section { border-color: var(--g-aynur-color); }
 
     .survey-section h2 {
-        margin-top: 0;
-        font-size: 2.5rem;
-        display: flex;
+        margin-top: -45px;
+        font-size: 2.2rem;
+        display: inline-flex;
         align-items: center;
         gap: 15px;
-        margin-bottom: 15px;
+        margin-bottom: 20px;
+        padding: 10px 25px;
+        border-radius: 20px;
+        color: white;
+        border: 4px solid white;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
     }
 
-    .mom-section h2 { color: var(--mom-color); }
-    .dad-section h2 { color: var(--dad-color); }
-    .bro-section h2 { color: var(--bro-color); }
-    .aunt-section h2 { color: var(--aunt-color); }
-    .g-hulya-section h2 { color: var(--g-hulya-color); }
-    .g-aynur-section h2 { color: var(--g-aynur-color); }
+    .mom-section h2 { background-color: var(--mom-color); }
+    .dad-section h2 { background-color: var(--dad-color); }
+    .bro-section h2 { background-color: var(--bro-color); }
+    .aunt-section h2 { background-color: var(--aunt-color); }
+    .g-hulya-section h2 { background-color: var(--g-hulya-color); }
+    .g-aynur-section h2 { background-color: var(--g-aynur-color); }
 
-    /* Personal Mini Recorder Styles (Updated for Video) */
+    /* Personal Mini Recorder Styles */
     .mini-recorder {
-        background-color: var(--bg-color);
-        border-radius: 16px;
-        padding: 15px;
-        margin-bottom: 25px;
+        background-color: #f8fafc;
+        border-radius: 20px;
+        padding: 20px;
+        margin-bottom: 30px;
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 10px;
-        border: 3px dashed #cbd5e1;
+        gap: 15px;
+        border: 4px dashed #cbd5e1;
     }
 
     .mini-recorder-controls {
         display: flex;
-        gap: 10px;
+        gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
     }
 
     button.btn-record, button.btn-stop {
         font-family: inherit;
-        font-size: 1.1rem;
+        font-size: 1.2rem;
         font-weight: bold;
-        padding: 10px 20px;
-        border-radius: 12px;
+        padding: 12px 25px;
+        border-radius: 15px;
         cursor: pointer;
         border: none;
-        box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+        box-shadow: 0 6px 0px rgba(0,0,0,0.2);
         transition: transform 0.1s, box-shadow 0.1s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
     }
 
     button.btn-record:active, button.btn-stop:active {
-        transform: translateY(4px);
+        transform: translateY(6px);
         box-shadow: 0 0px 0px rgba(0,0,0,0.2);
     }
 
@@ -139,19 +156,17 @@
         opacity: 0.5;
         cursor: not-allowed;
         transform: none;
-        box-shadow: 0 4px 0px rgba(0,0,0,0.2);
+        box-shadow: 0 6px 0px rgba(0,0,0,0.2);
     }
 
     .btn-record {
         background-color: #ef4444;
         color: white;
-        border: 3px solid #b91c1c !important;
     }
 
     .btn-stop {
         background-color: #334155;
         color: white;
-        border: 3px solid #0f172a !important;
     }
 
     .pulse {
@@ -160,44 +175,45 @@
 
     @keyframes pulse-animation {
         0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
-        70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+        70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
         100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
 
     /* Video Specific Styles */
     .video-preview-container, .video-playback-container {
         width: 100%;
-        max-width: 400px; /* Keep it from getting too huge on desktop */
+        max-width: 450px; 
         position: relative;
-        margin-top: 15px;
+        margin-top: 10px;
     }
 
     video {
         width: 100%;
-        border-radius: 16px;
-        border: 4px solid var(--accent);
+        border-radius: 20px;
+        border: 5px solid var(--accent);
         background-color: #000;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
     }
 
     .recording-indicator {
         position: absolute;
         top: 15px;
         right: 15px;
-        background: rgba(239, 68, 68, 0.9);
+        background: rgba(239, 68, 68, 0.95);
         color: white;
         font-weight: bold;
-        padding: 6px 12px;
-        border-radius: 8px;
-        font-size: 1rem;
+        padding: 8px 15px;
+        border-radius: 10px;
+        font-size: 1.1rem;
         animation: blink 1.5s infinite;
         pointer-events: none;
         z-index: 10;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        border: 2px solid white;
     }
 
     @keyframes blink { 
         0% { opacity: 1; }
-        50% { opacity: 0.3; }
+        50% { opacity: 0.2; }
         100% { opacity: 1; }
     }
 
@@ -206,18 +222,38 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        background: var(--bg-color);
-        padding: 15px 20px;
-        margin-bottom: 15px;
-        border-radius: 12px;
-        border: 2px dashed #94a3b8;
+        background: white;
+        padding: 15px 25px;
+        margin-bottom: 18px;
+        border-radius: 20px;
+        border: 3px solid #e2e8f0;
         flex-wrap: wrap;
         gap: 15px;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .question-row:hover {
+        transform: scale(1.02);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        border-color: #cbd5e1;
     }
 
     .question-text {
         font-size: 1.4rem;
         font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+    }
+
+    .emoji-icon {
+        font-size: 2rem;
+        background: #f1f5f9;
+        padding: 8px;
+        border-radius: 50%;
+        min-width: 40px;
+        text-align: center;
     }
 
     .answer-buttons {
@@ -226,15 +262,16 @@
     }
 
     .btn-yes, .btn-no {
-        font-size: 1.8rem;
-        padding: 8px 16px;
+        font-size: 2.2rem;
+        padding: 10px 20px;
         background: white;
-        border: 3px solid #cbd5e1;
-        border-radius: 12px;
+        border: 4px solid #cbd5e1;
+        border-radius: 18px;
         filter: grayscale(100%);
-        opacity: 0.6;
-        transition: all 0.2s ease;
+        opacity: 0.5;
+        transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         cursor: pointer;
+        box-shadow: 0 4px 0px #cbd5e1;
     }
 
     /* Active States for Tick and Cross */
@@ -243,8 +280,8 @@
         opacity: 1;
         background: #dcfce7;
         border-color: var(--success);
-        box-shadow: 0 4px 0 var(--success);
-        transform: scale(1.1);
+        box-shadow: 0 6px 0px var(--success);
+        transform: translateY(-5px);
     }
 
     .btn-no.selected {
@@ -252,55 +289,65 @@
         opacity: 1;
         background: #fee2e2;
         border-color: var(--danger);
-        box-shadow: 0 4px 0 var(--danger);
-        transform: scale(1.1);
+        box-shadow: 0 6px 0px var(--danger);
+        transform: translateY(-5px);
     }
 
     .finish-section {
         text-align: center;
-        margin-top: 30px;
+        margin-top: 50px;
+        padding-bottom: 20px;
     }
 
     #btn-finish {
         background-color: var(--success);
         color: white;
-        font-size: 1.8rem;
-        padding: 15px 40px;
-        border: 4px solid #166534;
-        border-radius: 20px;
+        font-size: 2rem;
+        font-weight: bold;
+        padding: 20px 50px;
+        border: 5px solid #166534;
+        border-radius: 30px;
         cursor: pointer;
         animation: bounce 2s infinite;
         font-family: inherit;
+        box-shadow: 0 10px 0px #166534;
     }
     
     #finish-message {
         display: none;
-        margin-top: 20px;
-        font-size: 2rem;
-        color: var(--success);
+        margin-top: 30px;
+        padding: 30px;
+        background: #f0fdf4;
+        border: 5px dashed var(--success);
+        border-radius: 30px;
+        font-size: 2.2rem;
+        color: #166534;
         font-weight: bold;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 768px) {
         .question-row { flex-direction: column; text-align: center; }
-        .answer-buttons { width: 100%; justify-content: center; }
+        .question-text { flex-direction: column; justify-content: center; }
+        .answer-buttons { width: 100%; justify-content: center; margin-top: 10px; }
         .mini-recorder-controls { flex-direction: column; width: 100%; }
-        .mini-recorder-controls button { width: 100%; }
+        .mini-recorder-controls button { width: 100%; justify-content: center; }
+        h1 { font-size: 2.5rem; flex-direction: column; }
     }
 </style>
 </head>
 <body>
 
 <div class="container">
-    <h1>📹 Family Silly Skills Video Survey!</h1>
+    <h1>🎬 <span>Family Video Survey!</span> 🌟</h1>
     <div class="subtitle">
-        <strong>Mission:</strong> Take your device to your Mom, Dad, Brother, Aunt, Grandma Hulya, and Grandma Aynur.<br>
-        Ask them the questions! <strong>Record a funny video of them!</strong> Click ✅ if they say YES, and ❌ if they say NO!
+        🕵️‍♂️ <strong>Your Mission:</strong> Take your device to your family members.<br>
+        Ask them these fun questions! <strong>Record a video of them!</strong><br> 
+        Click ✅ if they say YES, and ❌ if they say NO!
     </div>
 
-    <!-- MOM'S SURVEY -->
+    <!-- MOM'S SURVEY (INTERACTIVE) -->
     <div class="survey-section mom-section" data-person="Mom">
-        <h2>👩 Ask Mom:</h2>
+        <h2>👩 Mom (Action Time!) ✨</h2>
         
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
@@ -319,45 +366,30 @@
         </div>
 
         <div class="question-row">
-            <div class="question-text">1. "Mom, can you wiggle your ears?" 👂</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">💃</span> 1. "Mom, can you do a silly dance with me?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">2. "Mom, can you roar like a lion?" 🦁</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🌀</span> 2. "Mom, can you spin around three times?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">3. "Mom, can you jump high?" 🦘</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🥄</span> 3. "Mom, can you balance a spoon on your nose?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">4. "Mom, can you dance like a robot?" 🤖</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🙈</span> 4. "Mom, can you give me a high-five with your eyes closed?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">5. "Mom, can you hop like a frog?" 🐸</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🫶</span> 5. "Mom, can you make a heart shape with your hands?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- DAD'S SURVEY -->
+    <!-- DAD'S SURVEY (INTERACTIVE) -->
     <div class="survey-section dad-section" data-person="Dad">
-        <h2>👨 Ask Dad:</h2>
+        <h2>👨 Dad (Action Time!) 🚀</h2>
         
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
@@ -374,45 +406,30 @@
         </div>
 
         <div class="question-row">
-            <div class="question-text">1. "Dad, can you stand on one foot?" 🦩</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">⚾</span> 1. "Dad, can you catch a ball with one hand?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">2. "Dad, can you speak alien?" 👽</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🐴</span> 2. "Dad, can you carry me on your back like a horse?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">3. "Dad, can you walk like a penguin?" 🐧</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🏃‍♂️</span> 3. "Dad, can you do five jumping jacks?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">4. "Dad, can you fly like an airplane?" ✈️</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🤪</span> 4. "Dad, can you make a funny face at the camera?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">5. "Dad, can you sing like a monkey?" 🐒</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🦶</span> 5. "Dad, can you high-five my foot?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- BROTHER'S SURVEY -->
+    <!-- BROTHER'S SURVEY (CREATIVE) -->
     <div class="survey-section bro-section" data-person="Brother">
-        <h2>👦 Ask Brother:</h2>
+        <h2>👦 Brother (Imagination!) 🎨</h2>
 
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
@@ -429,52 +446,30 @@
         </div>
         
         <div class="question-row">
-            <div class="question-text">1. "Brother, can you make a funny face?" 🤪</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🤖</span> 1. "Brother, can you act like a robot looking for a battery?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">2. "Brother, can you draw a giant star?" ⭐</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🦸‍♂️</span> 2. "Brother, can you invent a brand new superhero pose?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">3. "Brother, can you touch your toes?" 🦶</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">✍️</span> 3. "Brother, can you draw a cat using only your left hand?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">4. "Brother, can you count to 10 fast?" 🔟</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🥔</span> 4. "Brother, can you make up a song about a flying potato?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">5. "Brother, can you roar like a dinosaur?" 🦖</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
-        </div>
-        <div class="question-row">
-            <div class="question-text">6. "Brother, can you walk backwards?" 🚶‍♂️</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🌕</span> 5. "Brother, can you pretend to walk on the moon?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- AUNT'S SURVEY -->
+    <!-- AUNT'S SURVEY (SILLY) -->
     <div class="survey-section aunt-section" data-person="Aunt">
-        <h2>👩‍🦰 Ask Aunt:</h2>
+        <h2>👩‍🦰 Aunt (Super Silly!) 🎭</h2>
 
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
@@ -491,38 +486,30 @@
         </div>
         
         <div class="question-row">
-            <div class="question-text">1. "Aunt, can you touch your nose with your tongue?" 👅</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">👑</span> 1. "Aunt, can you speak like a queen from a castle?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">2. "Aunt, can you sing a song?" 🎵</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🦖</span> 2. "Aunt, can you pretend to be a sleeping dinosaur?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">3. "Aunt, can you walk like a crab?" 🦀</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🫧</span> 3. "Aunt, can you blow a giant invisible bubble?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">4. "Aunt, can you make a duck sound?" 🦆</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">😉</span> 4. "Aunt, can you wink with your left eye?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
+        </div>
+        <div class="question-row">
+            <div class="question-text"><span class="emoji-icon">🔤</span> 5. "Aunt, can you sing the alphabet backwards?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- GRANDMA HULYA'S SURVEY -->
+    <!-- GRANDMA HULYA'S SURVEY (REALISTIC) -->
     <div class="survey-section g-hulya-section" data-person="Grandma Hulya">
-        <h2>👵 Ask Grandma Hulya:</h2>
+        <h2>👵 Grandma Hulya (Cozy Skills) 🧶</h2>
 
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
@@ -539,38 +526,30 @@
         </div>
         
         <div class="question-row">
-            <div class="question-text">1. "Grandma Hulya, can you make cookies?" 🍪</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🧥</span> 1. "Grandma Hulya, can you knit a warm sweater?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">2. "Grandma Hulya, can you do a magic trick?" 🪄</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">📖</span> 2. "Grandma Hulya, can you remember a story from when you were little?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">3. "Grandma Hulya, can you dance fast?" 💃</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🍪</span> 3. "Grandma Hulya, can you bake delicious cookies?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">4. "Grandma Hulya, can you balance a book on your head?" 📚</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🌷</span> 4. "Grandma Hulya, can you name three types of beautiful flowers?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
+        </div>
+        <div class="question-row">
+            <div class="question-text"><span class="emoji-icon">🎶</span> 5. "Grandma Hulya, can you teach me a song you know?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
-    <!-- GRANDMA AYNUR'S SURVEY -->
+    <!-- GRANDMA AYNUR'S SURVEY (REALISTIC) -->
     <div class="survey-section g-aynur-section" data-person="Grandma Aynur">
-        <h2>👵 Ask Grandma Aynur:</h2>
+        <h2>👵 Grandma Aynur (Cozy Skills) 🍲</h2>
         
         <div class="mini-recorder">
             <div class="mini-recorder-controls">
@@ -587,41 +566,33 @@
         </div>
 
         <div class="question-row">
-            <div class="question-text">1. "Grandma Aynur, can you whistle a song?" 😗</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🥣</span> 1. "Grandma Aynur, can you make the best soup in the world?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">2. "Grandma Aynur, can you draw a cat?" 🐱</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">🧵</span> 2. "Grandma Aynur, can you sew a button on a shirt?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">3. "Grandma Aynur, can you tell a funny joke?" 😂</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">😂</span> 3. "Grandma Aynur, can you tell me a funny joke?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
         <div class="question-row">
-            <div class="question-text">4. "Grandma Aynur, can you snap your fingers?" 🫰</div>
-            <div class="answer-buttons">
-                <button class="btn-yes">✅</button>
-                <button class="btn-no">❌</button>
-            </div>
+            <div class="question-text"><span class="emoji-icon">✈️</span> 4. "Grandma Aynur, can you fold a paper airplane?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
+        </div>
+        <div class="question-row">
+            <div class="question-text"><span class="emoji-icon">🌍</span> 5. "Grandma Aynur, can you count to ten in another language?"</div>
+            <div class="answer-buttons"><button class="btn-yes">✅</button><button class="btn-no">❌</button></div>
         </div>
     </div>
 
     <!-- FINISH BUTTON -->
     <div class="finish-section">
-        <button id="btn-finish">🌟 I am Finished! 🌟</button>
+        <button id="btn-finish">🎉 I am Finished! 🎉</button>
         <div id="finish-message">
-            🎉 WOW! You are an amazing English reporter! 🎉<br>
-            <span style="font-size: 1.2rem; color: var(--dark); font-weight: normal;">(Show this page to your teacher next class!)</span>
+            🌟 WOW! You are an amazing English Video Reporter! 🌟<br>
+            <span style="font-size: 1.5rem; color: var(--dark); font-weight: normal; margin-top: 15px; display: inline-block;">(Show this page to your teacher next class!)</span>
         </div>
     </div>
 
@@ -648,9 +619,9 @@
             osc.connect(gain);
             gain.connect(audioCtx.destination);
             osc.type = 'sine';
-            osc.frequency.setValueAtTime(600, audioCtx.currentTime);
-            osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.1);
-            gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+            osc.frequency.setValueAtTime(500, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(900, audioCtx.currentTime + 0.1);
+            gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
             gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
             osc.start(audioCtx.currentTime);
             osc.stop(audioCtx.currentTime + 0.1);
@@ -743,7 +714,7 @@
                     btnRecord.disabled = false;
                     btnStop.disabled = true;
                     btnRecord.classList.remove('pulse');
-                    btnRecord.innerText = `📹 Re-record ${personName}`;
+                    btnRecord.innerHTML = `📹 Re-record ${personName}`;
                     
                     activeMediaRecorder = null; // Clear global state
                 });
@@ -754,7 +725,7 @@
                 btnRecord.disabled = true;
                 btnStop.disabled = false;
                 btnRecord.classList.add('pulse');
-                btnRecord.innerText = "📹 Recording...";
+                btnRecord.innerHTML = "📹 Recording...";
 
             } catch (err) {
                 alert("Oops! I can't find your camera or microphone. 📹 Make sure to click 'Allow' if your device asks for permission!");
@@ -782,15 +753,52 @@
             const osc = audioCtx.createOscillator();
             osc.connect(audioCtx.destination);
             osc.type = 'triangle';
-            osc.frequency.setValueAtTime(400, audioCtx.currentTime);
-            osc.frequency.setValueAtTime(600, audioCtx.currentTime + 0.2);
-            osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.4);
+            
+            // Happy little chime
+            osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+            osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+            osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+            osc.frequency.setValueAtTime(1046.50, audioCtx.currentTime + 0.3); // C6
+            
             osc.start(audioCtx.currentTime);
-            osc.stop(audioCtx.currentTime + 0.6);
+            osc.stop(audioCtx.currentTime + 0.5);
+            
+            // Add a fun confetti effect (simple CSS animation via JS injection)
+            createConfetti();
         } catch(e) {
             console.warn("Celebration sound blocked by browser");
         }
     });
+
+    // Simple Confetti function for the finish button
+    function createConfetti() {
+        const colors = ['#ef4444', '#3b82f6', '#22c55e', '#f59e0b', '#a855f7', '#ec4899'];
+        for(let i=0; i<50; i++) {
+            const confetti = document.createElement('div');
+            confetti.style.position = 'fixed';
+            confetti.style.width = '10px';
+            confetti.style.height = '10px';
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-10px';
+            confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+            confetti.style.zIndex = '9999';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+
+            const duration = Math.random() * 3 + 2;
+            confetti.animate([
+                { transform: `translate3d(0,0,0) rotate(0deg)`, opacity: 1 },
+                { transform: `translate3d(${Math.random()*200 - 100}px, 100vh, 0) rotate(${Math.random()*720}deg)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'cubic-bezier(.37,0,.63,1)',
+                fill: 'forwards'
+            });
+
+            setTimeout(() => confetti.remove(), duration * 1000);
+        }
+    }
 </script>
 
 </body>
